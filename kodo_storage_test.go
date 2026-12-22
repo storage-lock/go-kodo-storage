@@ -10,6 +10,15 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+// useSSL 让测试可以指向本地 HTTP 端点；生产默认走 TLS。
+func useSSLFromEnv(key string) bool {
+	v := os.Getenv(key)
+	if v == "" {
+		return true
+	}
+	return v != "false" && v != "0"
+}
+
 func TestKodoStorage(t *testing.T) {
 	endpoint := os.Getenv("STORAGE_LOCK_KODO_ENDPOINT")
 	accessKey := os.Getenv("STORAGE_LOCK_KODO_ACCESS_KEY")
@@ -21,7 +30,7 @@ func TestKodoStorage(t *testing.T) {
 	}
 
 	ctx := context.Background()
-	cm := s3_storage.NewS3ConnectionManagerFromEndpoint(endpoint, accessKey, secretKey, true)
+	cm := s3_storage.NewS3ConnectionManagerFromEndpoint(endpoint, accessKey, secretKey, useSSLFromEnv("STORAGE_LOCK_KODO_USE_SSL"))
 	s, err := NewKodoStorage(ctx, &s3_storage.S3StorageOptions{
 		ConnectionManager: cm,
 		BucketName:        bucket,
