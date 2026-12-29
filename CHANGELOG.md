@@ -10,6 +10,18 @@ _发布日期：2026-10-12_
 
 - build: 依赖改为已发布版本，移除本地 replace
 
-## Unreleased
+## v0.1.1
+_发布日期：2026-12-30_
 
-- build: 升级依赖到 go-storage/go-storage-lock v0.1.0
+### 变更
+
+- 依赖 go-storage v0.1.1 / go-storage-lock v0.3.2（抽象层契约收口）
+
+### 测试
+
+- SSL 改为可通过环境变量关闭，支持指向本地 HTTP 端点
+
+### 文档
+
+- 补 README（能力声明、构造函数与建锁前提）
+
